@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Test for Safety Training Comprehension</title>
+  <style>
+      * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+      }
+      body {
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+          padding: 20px;
+          min-height: 100vh;
+      }
+      .container {
+          max-width: 1000px;
+          margin: 0 auto;
+          background: white;
+          border-radius: 15px;
+          box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+          overflow: hidden;
+      }
+      .header {
+          background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+          color: white;
+          padding: 30px;
+          text-align: center;
+      }
+      .header h1 {
+          font-size: 2em;
+          margin-bottom: 10px;
+      }
+      .header p {
+          opacity: 0.9;
+          font-size: 1.1em;
+      }
+      .info-box {
+          background: rgba(255,255,255,0.2);
+          padding: 15px;
+          border-radius: 10px;
+          margin-top: 15px;
+      }
+      .content {
+          padding: 40px;
+      }
+      .section {
+          margin-bottom: 40px;
+          padding: 25px;
+          background: #f8f9fa;
+          border-radius: 10px;
+          border-left: 5px solid #e74c3c;
+      }
+      .section h2 {
+          color: #c0392b;
+          margin-bottom: 20px;
+          font-size: 1.5em;
+      }
+      .training-text {
+          background: white;
+          padding: 20px;
+          border-radius: 8px;
+          margin-bottom: 20px;
+          border: 2px solid #e74c3c;
+          line-height: 1.8;
+          font-size: 1.05em;
+      }
+      .training-text h3 {
+          color: #e74c3c;
+          margin-bottom: 15px;
+          font-size: 1.3em;
+      }
+      .training-text ul {
+          margin-left: 25px;
+          margin-top: 10px;
+      }
+      .training-text li {
+          margin: 8px 0;
+      }
+      .question {
+          margin-bottom: 25px;
+          padding: 15px;
+          background: white;
+          border-radius: 8px;
+      }
+      .question-text {
+          font-weight: 600;
+          margin-bottom: 12px;
+          color: #333;
+          font-size: 1.05em;
+      }
+      .options {
+          margin-left: 10px;
+      }
+      .option {
+          margin: 10px 0;
+          display: flex;
+          align-items: center;
+      }
+      .option input {
+          margin-right: 10px;
+          cursor: pointer;
+          width: 18px;
+          height: 18px;
+      }
+      .option label {
+          cursor: pointer;
+          font-size: 1em;
+      }
+      input[type="text"], textarea {
+          width: 100%;
+          padding: 12px;
+          border: 2px solid #ddd;
+          border-radius: 5px;
+          font-size: 15px;
+          margin-top: 8px;
+          transition: border-color 0.3s;
+      }
+      input[type="text"]:focus, textarea:focus {
+          outline: none;
+          border-color: #e74c3c;
+      }
+      textarea {
+          min-height: 100px;
+          resize: vertical;
+          font-family: inherit;
+      }
+      .submit-btn {
+          background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+          color: white;
+          padding: 18px 50px;
+          border: none;
+          border-radius: 25px;
+          font-size: 1.2em;
+          cursor: pointer;
+          display: block;
+          margin: 30px auto;
+          transition: transform 0.2s;
+          font-weight: bold;
+      }
+      .submit-btn:hover {
+          transform: scale(1.05);
+      }
+      .result {
+          display: none;
+          padding: 30px;
+          border-radius: 10px;
+          margin-top: 20px;
+          text-align: center;
+      }
+      .result.pass {
+          background: #d4edda;
+          border: 3px solid #28a745;
+      }
+      .result.fail {
+          background: #f8d7da;
+          border: 3px solid #dc3545;
+      }
+      .result h3 {
+          font-size: 1.8em;
+          margin-bottom: 15px;
+      }
+      .result p {
+          font-size: 1.1em;
+          line-height: 1.6;
+          margin: 10px 0;
+      }
+      .timer {
+          background: rgba(255,255,255,0.2);
+          padding: 10px 20px;
+          border-radius: 20px;
+          display: inline-block;
+          margin-top: 10px;
+          font-size: 1.1em;
+      }
+      .emoji {
+          font-size: 1.3em;
+          margin-right: 8px;
+      }
+      .warning-box {
+          background: #fff3cd;
+          border: 2px solid #ffc107;
+          padding: 15px;
+          border-radius: 8px;
+          margin-bottom: 20px;
+      }
+      .copyright {
+          text-align: center;
+          padding: 15px;
+          color: white;
+          font-size: 0.9em;
+          opacity: 0.8;
+          margin-top: 20px;
+      }
+      @media print {
+          body {
+              background: white;
+          }
+          .container {
+              box-shadow: none;
+          }
+          .submit-btn {
+              display: none;
+          }
+      }
+  </style>
+</head>
+<body>
+  <div class="container">
+      <div class="header">
+          <h1>⚠️ English Test for Safety Training</h1>
+          <p>Can you understand theoretical safety training in English?</p>
+          <div class="info-box">
+              <strong>Purpose:</strong> This test checks if you can understand safety courses like:<br>
+              Working at Heights • Scaffolding • LMRA • Permit to Work • Confined Spaces
+          </div>
+          <div class="timer" id="timer">Time: 00:00</div>
+      </div>
+      
+      <div class="content">
+          <div class="warning-box">
+              <strong>⚠️ Important:</strong> You need <strong>70/100 points</strong> to pass. This shows you can safely follow English safety training.
+          </div>
+
+          <form id="testForm">
+              <!-- Section 1: Working at Heights -->
+              <div class="section">
+                  <h2><span class="emoji">🪜</span>Section 1: Working at Heights Training (25 points)</h2>
+                  
+                  <div class="training-text">
+                      <h3>Safety Training Extract: Working at Heights</h3>
+                      <p>Working at heights is one of the most dangerous activities in the workplace. A fall from height can result in serious injury or death. According to safety regulations, working at heights means working at any level where a person could fall and injure themselves.</p>
+                      
+                      <p><strong>Key Safety Measures:</strong></p>
+                      <ul>
+                          <li>Always use proper fall protection equipment such as harnesses and lanyards</li>
+                          <li>Inspect all equipment before use - check for damage or wear</li>
+                          <li>Ensure guardrails are in place on elevated platforms</li>
+                          <li>Never work at heights in bad weather conditions (strong wind, rain, ice)</li>
+                          <li>Maintain three points of contact when climbing ladders</li>
+                          <li>The work area below must be barricaded to prevent unauthorized access</li>
+                      </ul>
+                      
+                      <p><strong>Remember:</strong> If you are not trained and certified for working at heights, you must not perform this work.</p>
+                  </div>
+
+                  <div class="question">
+                      <div class="question-text">1. According to the text, what is the main danger of working at heights?</div>
+                      <div class="options">
+                          <div class="option"><input type="radio" name="q1" value="a" id="q1a"><label for="q1a">a) Getting tired</label></div>
+                          <div class="option"><input type="radio" name="q1" value="b" id="q1b"><label for="q1b">b) Serious injury or death from falling</label></div>
+                          <div class="option"><input type="radio" name="q1" value="c" id="q1c"><label for="q1c">c) Bad weather</label></div>
+                          <div class="option"><input type="radio" name="q1" value="d" id="q1d"><label for="q1d">d) Heavy equipment</label></div>
+                      </div>
+                  </div>
+
+                  <div class="question">
+                      <div class="question-text">2. What must you do before using fall protection equipment?</div>
+                      <div class="options">
+                          <div class="option"><input type="radio" name="q2" value="a" id="q2a"><label for="q2a">a) Clean it</label></div>
+                          <div class="option"><input type="radio" name="q2" value="b" id="q2b"><label for="q2b">b) Inspect it for damage or wear</label></div>
+                          <div class="option"><input type="radio" name="q2" value="c" id="q2c"><label for="q2c">c) Paint it</label></div>
+                          <div class="option"><input type="radio" name="q2" value="d" id="q2d"><label for="q2d">d) Nothing, just use it</label></div>
+                      </div>
+                  </div>
+
+                  <div class="question">
+                      <div class="question-text">3. When should you NOT work at heights according to the text?</div>
+                      <div class="options">
+                          <div class="option"><input type="radio" name="q3" value="a" id="q3a"><label for="q3a">a) In the morning</label></div>
+                          <div class="option"><input type="radio" name="q3" value="b" id="q3b"><label for="q3b">b) When alone</label></div>
+                          <div class="option"><input type="radio" name="q3" value="c" id="q3c"><label for="q3c">c) In bad weather (strong wind, rain, ice)</label></div>
+                          <div class="option"><input type="radio" name="q3" value="d" id="q3d"><label for="q3d">d) On Fridays</label></div>
+                      </div>
+                  </div>
+
+                  <div class="question">
+                      <div class="question-text">4. What does "maintain three points of contact" mean when climbing a ladder?</div>
+                      <div class="options">
+                          <div class="option"><input type="radio" name="q4" value="a" id="q4a"><label for="q4a">a) Use three ladders</label></div>
+                          <div class="option"><input type="radio" name="q4" value="b" id="q4b"><label for="q4b">b) Have three people watching</label></div>
+                          <div class="option"><input type="radio" name="q4" value="c" id="q4c"><label for="q4c">c) Keep two hands and one foot, or two feet and one hand on the ladder</label></div>
+                          <div class="option"><input type="radio" name="q4" value="d" id="q4d"><label for="q4d">d) Touch the ladder three times</label></div>
+                      </div>
+                  </div>
+
+                  <div class="question">
+                      <div class="question-text">5. Why must the area below be barricaded?</div>
+                      <div class="options">
+                          <div class="option"><input type="radio" name="q5" value="a" id="q5a"><label for="q5a">a) To look professional</label></div>
+                          <div class="option"><input type="radio" name="q5" value="b" id="q5b"><label for="q5b">b) To prevent unauthorized people from entering the danger zone</label></div>
+                          <div class="option"><input type="radio" name="q5" value="c" id="q5c"><label for="q5c">c) To store tools</label></div>
+                          <div class="option"><input type="radio" name="q5" value="d" id="q5d"><label for="q5d">d) It's not necessary</label></div>
+                      </div>
+                  </div>
+              </div>
+
+              <!-- Section 2: Scaffolding Safety -->
+              <div class="section">
+                  <h2><span class="emoji">🏗️</span>Section 2: Scaffolding Safety (20 points)</h2>
+                  
+                  <div class="training-text">
+                      <h3>Scaffolding Safety Requirements</h3>
+                      <p>Scaffolding must be erected, modified, and dismantled only by competent and trained personnel. Before using any scaffold, workers must verify that it has been properly inspected and tagged.</p>
+                      
+                      <p><strong>Inspection Requirements:</strong></p>
+                      <ul>
+                          <li>Green tag = Safe to use</li>
+                          <li>Red tag = Do not use - defective or incomplete</li>
+                          <li>Scaffolds must be inspected weekly and after adverse weather</li>
+                          <li>Maximum load capacity must never be exceeded</li>
+                          <li>All platforms must have guardrails, mid-rails, and toe boards</li>
+                      </ul>
+                      
+                      <p><strong>Warning:</strong> Never modify or remove scaffold components. Report any defects immediately to your supervisor.</p>
+                  </div>
+
+                  <div class="question">
+                      <div class="question-text">6. Who is allowed to build or take apart scaffolding?</div>
+                      <div class="options">
+                          <div class="option"><input type="radio" name="q6" value="a" id="q6a"><label for="q6a">a) Anyone who wants to help</label></div>
+                          <div class="option"><input type="radio" name="q6" value="b" id="q6b"><label for="q6b">b) Only competent and trained personnel</label></div>
+                          <div class="option"><input type="radio" name="q6" value="c" id="q6c"><label for="q6c">c) Only the supervisor</label></div>
+                          <div class="option"><input type="radio" name="q6" value="d" id="q6d"><label for="q6d">d) Any experienced worker</label></div>
+                      </div>
+                  </div>
+
+                  <div class="question">
+                      <div class="question-text">7. You see a scaffold with a RED tag. What should you do?</div>
+                      <div class="options">
+                          <div class="option"><input type="radio" name="q7" value="a" id="q7a"><label for="q7a">a) Use it carefully</label></div>
+                          <div class="option"><input type="radio" name="q7" value="b" id="q7b"><label for="q7b">b) Do NOT use it - it is defective or incomplete</label></div>
+                          <div class="option"><input type="radio" name="q7" value="c" id="q7c"><label for="q7c">c) Remove the tag and use it</label></div>
+                          <div class="option"><input type="radio" name="q7" value="d" id="q7d"><label for="q7d">d) Ask a colleague if it's safe</label></div>
+                      </div>
+                  </div>
+
+                  <div class="question">
+                      <div class="question-text">8. What does "maximum load capacity must never be exceeded" mean?</div>
+                      <div class="options">
+                          <div class="option"><input type="radio" name="q8" value="a" id="q8a"><label for="q8a">a) You can put as much weight as you want</label></div>
+                          <div class="option"><input type="radio" name="q8" value="b" id="q8b"><label for="q8b">b) Don't put more weight on the scaffold than it is designed to hold</label></div>
+                          <div class="option"><input type="radio" name="q8" value="c" id="q8c"><label for="q8c">c) Only one person can use it</label></div>
+                          <div class="option"><input type="radio" name="q8" value="d" id="q8d"><label for="q8d">d) The scaffold must be empty</label></div>
+                      </div>
+                  </div>
+
+                  <div class="question">
+                      <div class="question-text">9. How often must scaffolds be inspected?</div>
+                      <div class="options">
+                          <div class="option"><input type="radio" name="q9" value="a" id="q9a"><label for="q9a">a) Once a year</label></div>
+                          <div class="option"><input type="radio" name="q9" value="b" id="q9b"><label for="q9b">b) Weekly and after bad weather</label></div>
+                          <div class="option"><input type="radio" name="q9" value="c" id="q9c"><label for="q9c">c) Only when built</label></div>
+                          <div class="option"><input type="radio" name="q9" value="d" id="q9d"><label for="q9d">d) Never</label></div>
+                      </div>
+                  </div>
+              </div>
+
+              <!-- Section 3: LMRA & Risk Assessment -->
+              <div class="section">
+                  <h2><span class="emoji">🔍</span>Section 3: LMRA (Last Minute Risk Analysis) (20 points)</h2>
+                  
+                  <div class="training-text">
+                      <h3>Last Minute Risk Analysis (LMRA)</h3>
+                      <p>LMRA is a brief risk assessment performed immediately before starting a task. It helps workers identify hazards and take necessary precautions.</p>
+                      
+                      <p><strong>The LMRA Process - Ask yourself:</strong></p>
+                      <ul>
+                          <li><strong>STOP:</strong> Pause before starting work</li>
+                          <li><strong>THINK:</strong> What could go wrong? What are the hazards?</li>
+                          <li><strong>ACT:</strong> Take measures to control the risks</li>
+                          <li><strong>REVIEW:</strong> Is it safe to proceed? If not, stop and report</li>
+                      </ul>
+                      
+                      <p><strong>Common Hazards to Consider:</strong></p>
+                      <ul>
+                          <li>Slips, trips, and falls</li>
+                          <li>Moving machinery or vehicles</li>
+                          <li>Electrical hazards</li>
+                          <li>Chemical exposure</li>
+                          <li>Inadequate lighting or ventilation</li>
+                      </ul>
+                      
+                      <p><strong>Important:</strong> You have the right and responsibility to stop work if you identify an unsafe condition.</p>
+                  </div>
+
+                  <div class="question">
+                      <div class="question-text">10. What does LMRA stand for?</div>
+                      <div class="options">
+                          <div class="option"><input type="radio" name="q10" value="a" id="q10a"><label for="q10a">a) Last Minute Risk Analysis</label></div>
+                          <div class="option"><input type="radio" name="q10" value="b" id="q10b"><label for="q10b">b) Long Machine Repair Action</label></div>
+                          <div class="option"><input type="radio" name="q10" value="c" id="q10c"><label for="q10c">c) Limited Material Resource Allocation</label></div>
+                          <div class="option"><input type="radio" name="q10" value="d" id="q10d"><label for="q10d">d) Late Morning Risk Assessment</label></div>
+                      </div>
+                  </div>
+
+                  <div class="question">
+                      <div class="question-text">11. When should you perform an LMRA?</div>
+                      <div class="options">
+                          <div class="option"><input type="radio" name="q11" value="a" id="q11a"><label for="q11a">a) At the end of the day</label></div>
+                          <div class="option"><input type="radio" name="q11" value="b" id="q11b"><label for="q11b">b) Immediately before starting a task</label></div>
+                          <div class="option"><input type="radio" name="q11" value="c" id="q11c"><label for="q11c">c) Once a week</label></div>
+                          <div class="option"><input type="radio" name="q11" value="d" id="q11d"><label for="q11d">d) Only for dangerous jobs</label></div>
+                      </div>
+                  </div>
+
+                  <div class="question">
+                      <div class="question-text">12. What should you do if you identify an unsafe condition during LMRA?</div>
+                      <div class="options">
+                          <div class="option"><input type="radio" name="q12" value="a" id="q12a"><label for="q12a">a) Continue working carefully</label></div>
+                          <div class="option"><input type="radio" name="q12" value="b" id="q12b"><label for="q12b">b) Ignore it if it's a small risk</label></div>
+                          <div class="option"><input type="radio" name="q12" value="c" id="q12c"><label for="q12c">c) Stop work and report the unsafe condition</label></div>
+                          <div class="option"><input type="radio" name="q12" value="d" id="q12d"><label for="q12d">d) Ask a colleague to do the work instead</label></div>
+                      </div>
+                  </div>
+
+                  <div class="question">
+                      <div class="question-text">13. What does "inadequate ventilation" mean?</div>
+                      <div class="options">
+                          <div class="option"><input type="radio" name="q13" value="a" id="q13a"><label for="q13a">a) Too much fresh air</label></div>
+                          <div class="option"><input type="radio" name="q13" value="b" id="q13b"><label for="q13b">b) Not enough fresh air circulation</label></div>
+                          <div class="option"><input type="radio" name="q13" value="c" id="q13c"><label for="q13c">c) Good air quality</label></div>
+                          <div class="option"><input type="radio" name="q13" value="d" id="q13d"><label for="q13d">d) Air conditioning is working</label></div>
+                      </div>
+                  </div>
+              </div>
+
+              <!-- Section 4: Permit to Work -->
+              <div class="section">
+                  <h2><span class="emoji">📋</span>Section 4: Permit to Work System (20 points)</h2>
+                  
+                  <div class="training-text">
+                      <h3>Permit to Work (PTW) System</h3>
+                      <p>A Permit to Work is a formal written system used to control high-risk activities. It ensures that proper safety measures are in place before work begins.</p>
+                      
+                      <p><strong>When is a PTW Required?</strong></p>
+                      <ul>
+                          <li>Hot work (welding, cutting, grinding)</li>
+                          <li>Working in confined spaces</li>
+                          <li>Working at heights</li>
+                          <li>Electrical work on live equipment</li>
+                          <li>Excavation work</li>
+                      </ul>
+                      
+                      <p><strong>Key Points:</strong></p>
+                      <ul>
+                          <li>The permit must be signed by an authorized person before work starts</li>
+                          <li>All workers must read and understand the permit</li>
+                          <li>The permit is only valid for the specified time period and location</li>
+                          <li>If conditions change, work must stop and the permit must be reviewed</li>
+                          <li>The permit must be closed out when work is completed</li>
+                      </ul>
+                      
+                      <p><strong>Never start high-risk work without a valid permit!</strong></p>
+                  </div>
+
+                  <div class="question">
+                      <div class="question-text">14. What is the purpose of a Permit to Work?</div>
+                      <div class="options">
+                          <div class="option"><input type="radio" name="q14" value="a" id="q14a"><label for="q14a">a) To give workers permission to take breaks</label></div>
+                          <div class="option"><input type="radio" name="q14" value="b" id="q14b"><label for="q14b">b) To control high-risk activities and ensure safety measures are in place</label></div>
+                          <div class="option"><input type="radio" name="q14" value="c" id="q14c"><label for="q14c">c) To track working hours</label></div>
+                          <div class="option"><input type="radio" name="q14" value="d" id="q14d"><label for="q14d">d) To order materials</label></div>
+                      </div>
+                  </div>
+
+                  <div class="question">
+                      <div class="question-text">15. Which activity requires a Permit to Work?</div>
+                      <div class="options">
+                          <div class="option"><input type="radio" name="q15" value="a" id="q15a"><label for="q15a">a) Sweeping the floor</label></div>
+                          <div class="option"><input type="radio" name="q15" value="b" id="q15b"><label for="q15b">b) Welding (hot work)</label></div>
+                          <div class="option"><input type="radio" name="q15" value="c" id="q15c"><label for="q15c">c) Carrying boxes</label></div>
+                          <div class="option"><input type="radio" name="q15" value="d" id="q15d"><label for="q15d">d) Walking to the warehouse</label></div>
+                      </div>
+                  </div>
+
+                  <div class="question">
+                      <div class="question-text">16. What should you do if conditions change during the work?</div>
+                      <div class="options">
+                          <div class="option"><input type="radio" name="q16" value="a" id="q16a"><label for="q16a">a) Continue working as planned</label></div>
+                          <div class="option"><input type="radio" name="q16" value="b" id="q16b"><label for="q16b">b) Work faster to finish quickly</label></div>
+                          <div class="option"><input type="radio" name="q16" value="c" id="q16c"><label for="q16c">c) Stop work and have the permit reviewed</label></div>
+                          <div class="option"><input type="radio" name="q16" value="d" id="q16d"><label for="q16d">d) Change the permit yourself</label></div>
+                      </div>
+                  </div>
+
+                  <div class="question">
+                      <div class="question-text">17. Who must sign the permit before work can start?</div>
+                      <div class="options">
+                          <div class="option"><input type="radio" name="q17" value="a" id="q17a"><label for="q17a">a) Any worker</label></div>
+                          <div class="option"><input type="radio" name="q17" value="b" id="q17b"><label for="q17b">b) An authorized person</label></div>
+                          <div class="option"><input type="radio" name="q17" value="c" id="q17c"><label for="q17c">c) The newest employee</label></div>
+                          <div class="option"><input type="radio" name="q17" value="d" id="q17d"><label for="q17d">d) No signature needed</label></div>
+                      </div>
+                  </div>
+              </div>
+
+              <!-- Section 5: Comprehension & Application -->
+              <div class="section">
+                  <h2><span class="emoji">✍️</span>Section 5: Understanding & Application (15 points)</h2>
+                  
+                  <div class="question">
+                      <div class="question-text">18. Read this safety instruction: "Ensure all energy sources are isolated and locked out before performing maintenance." What does this mean?</div>
+                      <div class="options">
+                          <div class="option"><input type="radio" name="q18" value="a" id="q18a"><label for="q18a">a) Turn off and secure all power sources before fixing equipment</label></div>
+                          <div class="option"><input type="radio" name="q18" value="b" id="q18b"><label for="q18b">b) Lock the door when leaving</label></div>
+                          <div class="option"><input type="radio" name="q18" value="c" id="q18c"><label for="q18c">c) Save energy by turning off lights</label></div>
+                          <div class="option"><input type="radio" name="q18" value="d" id="q18d"><label for="q18d">d) Keep the machine running during maintenance</label></div>
+                      </div>
+                  </div>
+
+                  <div class="question">
+                      <div class="question-text">19. What does "competent person" mean in safety training?</div>
+                      <div class="options">
+                          <div class="option"><input type="radio" name="q19" value="a" id="q19a"><label for="q19a">a) Someone who is friendly</label></div>
+                          <div class="option"><input type="radio" name="q19" value="b" id="q19b"><label for="q19b">b) Someone with training, knowledge, and experience to do the job safely</label></div>
+                          <div class="option"><input type="radio" name="q19" value="c" id="q19c"><label for="q19c">c) The oldest worker</label></div>
+                          <div class="option"><input type="radio" name="q19" value="d" id="q19d"><label for="q19d">d) Anyone who volunteers</label></div>
+                      </div>
+                  </div>
+
+                  <div class="question">
+                      <div class="question-text">20. You are in a safety training and the instructor says: "This is mandatory PPE for this task." What does "mandatory" mean?</div>
+                      <div class="options">
+                          <div class="option"><input type="radio" name="q20" value="a" id="q20a"><label for="q20a">a) Optional - you can choose</label></div>
+                          <div class="option"><input type="radio" name="q20" value="b" id="q20b"><label for="q20b">b) Required - you must use it</label></div>
+                          <div class="option"><input type="radio" name="q20" value="c" id="q20c"><label for="q20c">c) Recommended but not necessary</label></div>
+                          <div class="option"><input type="radio" name="q20" value="d" id="q20d"><label for="q20d">d) Expensive</label></div>
+                      </div>
+                  </div>
+
+                  <div class="question">
+                      <div class="question-text">21. Explain in your own words: Why is it important to report unsafe conditions? (Write at least 2 sentences)</div>
+                      <textarea name="q21" placeholder="Write your answer here..." required></textarea>
+                  </div>
+              </div>
+
+              <button type="submit" class="submit-btn">SUBMIT TEST</button>
+          </form>
+
+          <div class="result" id="result">
+              <h3 id="resultTitle"></h3>
+              <p id="scoreText"></p>
+              <p id="passFailText"></p>
+              <p id="timeText"></p>
+              <p id="recommendation"></p>
+          </div>
+      </div>
+  </div>
+
+  <div class="copyright">
+      © 2026 Copyright. All rights reserved. Developed by [JOUW NAAM HIER]. Unauthorized reproduction or distribution is prohibited.
+  </div>
+
+  <script>
+      // Timer
+      let startTime = Date.now();
+      setInterval(() => {
+          let elapsed = Math.floor((Date.now() - startTime) / 1000);
+          let minutes = Math.floor(elapsed / 60);
+          let seconds = elapsed % 60;
+          document.getElementById('timer').textContent = 
+              `Time: ${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+      }, 1000);
+
+      // Answer key (5 points each for multiple choice)
+      const answers = {
+          q1: 'b', q2: 'b', q3: 'c', q4: 'c', q5: 'b',
+          q6: 'b', q7: 'b', q8: 'b', q9: 'b',
+          q10: 'a', q11: 'b', q12: 'c', q13: 'b',
+          q14: 'b', q15: 'b', q16: 'c', q17: 'b',
+          q18: 'a', q19: 'b', q20: 'b'
+      };
+
+      document.getElementById('testForm').addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          let score = 0;
+          let totalPoints = 100;
+
+          // Check multiple choice questions (5 points each = 100 points total for 20 questions)
+          for (let key in answers) {
+              let selected = document.querySelector(`input[name="${key}"]:checked`);
+              if (selected && selected.value === answers[key]) {
+                  score += 5;
+              }
+          }
+
+          // Check writing question 21 (bonus - not counted in total but shows comprehension)
+          let q21 = document.querySelector('textarea[name="q21"]').value.trim();
+          let hasGoodAnswer = false;
+          if (q21.length > 30) {
+              // Check for key concepts
+              let lowerAnswer = q21.toLowerCase();
+              if (lowerAnswer.includes('safe') || lowerAnswer.includes('prevent') || 
+                  lowerAnswer.includes('protect') || lowerAnswer.includes('accident') ||
+                  lowerAnswer.includes('injury') || lowerAnswer.includes('danger')) {
+                  hasGoodAnswer = true;
+              }
+          }
+
+          // Calculate time
+          let elapsed = Math.floor((Date.now() - startTime) / 1000);
+          let minutes = Math.floor(elapsed / 60);
+          let seconds = elapsed % 60;
+
+          // Determine pass/fail (70% = 70 points needed to pass)
+          let passed = score >= 70;
+          let resultDiv = document.getElementById('result');
+          
+          if (passed) {
+              resultDiv.className = 'result pass';
+              document.getElementById('resultTitle').innerHTML = '✅ PASSED - You Can Follow English Safety Training';
+              document.getElementById('resultTitle').style.color = '#155724';
+              document.getElementById('passFailText').innerHTML = 
+                  '<strong style="color: #155724; font-size: 1.2em;">You have sufficient English skills to understand theoretical safety training.</strong>';
+              document.getElementById('recommendation').innerHTML = 
+                  '✓ You can participate in English safety courses<br>✓ You understand safety instructions and procedures<br>✓ You can work safely following English training materials';
+          } else {
+              resultDiv.className = 'result fail';
+              document.getElementById('resultTitle').innerHTML = '❌ NOT PASSED - English Training Required';
+              document.getElementById('resultTitle').style.color = '#721c24';
+              document.getElementById('passFailText').innerHTML = 
+                  '<strong style="color: #721c24; font-size: 1.2em;">You need to improve your English before taking safety training in English.</strong>';
+              document.getElementById('recommendation').innerHTML = 
+                  '⚠️ Recommendation: Take an English course focused on safety terminology<br>' +
+                  '⚠️ Request safety training in your native language<br>' +
+                  '⚠️ Study safety vocabulary and try the test again<br>' +
+                  '<strong>Minimum required: 70/100 points</strong>';
+          }
+
+          document.getElementById('scoreText').innerHTML = 
+              `<strong style="font-size: 1.4em;">Your Score: ${score}/100</strong>`;
+          document.getElementById('timeText').innerHTML = 
+              `⏱️ Time taken: ${minutes} minutes ${seconds} seconds`;
+          
+          resultDiv.style.display = 'block';
+          document.getElementById('testForm').style.display = 'none';
+          
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Print function
+      function printTest() {
+          window.print();
+      }
+  </script>
+</body>
+</html>
